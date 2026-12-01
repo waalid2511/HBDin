@@ -235,6 +235,29 @@
     </section>
   </main>
 
+  <!-- Peringatan Awal Website -->
+  <div id="welcome-notice-overlay" class="paywall-overlay">
+    <div class="paywall-modal">
+      <span class="paywall-badge">Perhatian Sebelum Memulai</span>
+      <h2 style="font-size:1.3rem;margin-bottom:0.5rem;">Selamat Datang di HBDin</h2>
+      <p style="font-size:0.86rem;color:#6b5b7b;line-height:1.55;margin-bottom:0.85rem;">
+        Mohon perhatikan ketentuan penggunaan sebelum Anda melakukan aktivasi:
+      </p>
+      <div class="paywall-box" style="margin-top:0;">
+        <ul style="padding-left:1.1rem;display:flex;flex-direction:column;gap:0.45rem;margin:0;">
+          <li>Saat ini Anda berada di <strong>Mode Demo</strong>. Editor dan fitur bagikan link terkunci sebelum pembayaran.</li>
+          <li>Biaya aktivasi adalah <strong>Rp 10.000</strong> via <strong>DANA (087796988772)</strong> dengan konfirmasi bukti transfer ke WhatsApp.</li>
+          <li><strong>1 Kode Aktivasi hanya berlaku untuk 1 kali ucapan.</strong> Setelah Anda menekan tombol <strong>Salin Link</strong>, kode otomatis terpakai dan editor terkunci kembali.</li>
+          <li>Pastikan seluruh teks, tema, musik, dan foto sudah sesuai sebelum menyalin link akhir.</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.5rem;">
+        <button id="btn-notice-activate" type="button" class="btn btn-primary" style="width:100%;">Bayar &amp; Aktifkan Sekarang</button>
+        <button id="btn-notice-dismiss" type="button" class="btn btn-secondary" style="width:100%;">Lihat Demo Terlebih Dahulu</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Paywall / Activation Modal -->
   <div id="paywall-overlay" class="paywall-overlay">
     <div class="paywall-modal" style="max-height:92vh;overflow-y:auto;">

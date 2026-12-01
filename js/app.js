@@ -706,6 +706,26 @@
     });
   }
 
+  function bindWelcomeNotice() {
+    const noticeOverlay = document.getElementById('welcome-notice-overlay');
+    if (!noticeOverlay) return;
+
+    document.getElementById('btn-notice-dismiss').addEventListener('click', () => {
+      noticeOverlay.classList.remove('open');
+    });
+
+    document.getElementById('btn-notice-activate').addEventListener('click', () => {
+      noticeOverlay.classList.remove('open');
+      openPaywallModal(false);
+    });
+
+    const hash = window.location.hash;
+    const isRecipientLink = hash.startsWith('#z=') || hash.startsWith('#c=');
+    if (!isRecipientLink && !Paywall.isUnlocked()) {
+      noticeOverlay.classList.add('open');
+    }
+  }
+
   // ---------- Init ----------
   document.addEventListener('DOMContentLoaded', async () => {
     await loadInitialState();
@@ -714,6 +734,7 @@
     bindEditorEvents();
     bindCelebrationEvents();
     bindPaywallEvents();
+    bindWelcomeNotice();
     updatePaywallUI();
 
     if (isSharedLinkLocked) {
