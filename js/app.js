@@ -507,12 +507,18 @@
     const shareUrl = `${baseUrl}?untuk=${encodeURIComponent(nameSlug)}${result.prefix}${result.data}`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast(`Link untuk ${state.recipientName || 'penerima'} berhasil disalin.`);
-      });
+      await navigator.clipboard.writeText(shareUrl).catch(() => {});
     } else {
       prompt('Salin link perayaan ini:', shareUrl);
     }
+
+    // 1 Kode Aktivasi = 1 Kali Ucapan: tandai kode terpakai dan kunci kembali studio
+    Paywall.consumeCurrentOrder();
+    state = structuredClone(DEMO_STATE);
+    syncEditorFromState();
+    renderCelebration();
+    updatePaywallUI();
+    showToast('Link berhasil disalin. Kode sudah terpakai (1 kode untuk 1 ucapan).');
   }
 
   // ---------- Interactive Celebration Controls ----------
@@ -618,7 +624,7 @@
     } else {
       document.getElementById('paywall-title').textContent = 'Aktifkan Untuk Mulai Custom & Share';
       document.getElementById('paywall-subtitle').textContent =
-        'Transfer ke DANA di bawah, isi nama & upload bukti pembayaran untuk konfirmasi ke WhatsApp Admin.';
+        '1 Kode Aktivasi berlaku untuk 1 kali pembuatan link ucapan. Transfer ke DANA di bawah, isi nama & upload bukti pembayaran.';
       closeBtn.style.display = 'inline-block';
     }
 
@@ -673,7 +679,8 @@
       const input = document.getElementById('input-activation-code');
       const targetOrder = isSharedLinkLocked && state.orderId ? state.orderId : Paywall.getOrCreateOrderId();
 
-      if (Paywall.verifyCode(input.value, targetOrder)) {
+      const res = Paywall.verifyCode(input.value, targetOrder);
+      if (res.ok) {
         const wasLockedLink = isSharedLinkLocked;
         isSharedLinkLocked = false;
         overlay.classList.remove('open');
@@ -691,6 +698,8 @@
         PartyFX.launchConfetti(110);
         BirthdayAudio.playSparkle();
         showToast('Website berhasil diaktifkan. Silakan isi ucapan dan foto Anda.');
+      } else if (res.reason === 'used') {
+        showToast('Kode ini sudah pernah digunakan (1 kode hanya untuk 1 ucapan).');
       } else {
         showToast('Kode aktivasi salah. Cek kembali atau hubungi Admin.');
       }
