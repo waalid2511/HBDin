@@ -58,22 +58,101 @@
   let balloonsPopped = 0;
   let isSharedLinkLocked = false;
 
-  // ---------- UTF-8 Safe Base64 Encoding / Decoding ----------
-  function encodeState(obj) {
-    const json = JSON.stringify(obj);
-    const bytes = new TextEncoder().encode(json);
+  // ---------- Compact Payload & Compression ----------
+  function compactPayload(obj, orderId, activationCode) {
+    const c = { o: orderId, k: activationCode };
+    if (obj.recipientName) c.n = obj.recipientName;
+    if (obj.age) c.a = obj.age;
+    if (obj.senderName) c.s = obj.senderName;
+    if (obj.message) c.m = obj.message;
+    if (obj.theme && obj.theme !== 'pastel') c.t = obj.theme;
+    if (obj.music && obj.music !== 'happy_birthday') c.u = obj.music;
+    if (obj.music === 'custom_url' && obj.customMusicUrl) c.cu = obj.customMusicUrl;
+    if (obj.cakeWish) c.w = obj.cakeWish;
+    if (obj.giftTitle) c.gt = obj.giftTitle;
+    if (obj.giftMessage) c.gm = obj.giftMessage;
+    const flags = (obj.enableCake ? 1 : 0) | (obj.enableGift ? 2 : 0) | (obj.enableGallery ? 4 : 0);
+    if (flags !== 7) c.f = flags;
+    if (obj.photos && obj.photos.length > 0) {
+      c.p = obj.photos.map((p) => (p.caption ? [p.url, p.caption] : [p.url]));
+    }
+    return c;
+  }
+
+  function expandPayload(raw) {
+    // Support both compact (short keys) and legacy full-key payloads
+    if (raw.recipientName !== undefined || raw.activationCode !== undefined) {
+      return raw;
+    }
+    const flags = raw.f !== undefined ? raw.f : 7;
+    return {
+      recipientName: raw.n || '',
+      age: raw.a || '',
+      senderName: raw.s || '',
+      message: raw.m || '',
+      theme: raw.t || 'pastel',
+      music: raw.u || 'happy_birthday',
+      customMusicUrl: raw.cu || '',
+      cakeWish: raw.w || '',
+      giftTitle: raw.gt || '',
+      giftMessage: raw.gm || '',
+      enableCake: Boolean(flags & 1),
+      enableGift: Boolean(flags & 2),
+      enableGallery: Boolean(flags & 4),
+      photos: Array.isArray(raw.p) ? raw.p.map((item) => ({ url: item[0], caption: item[1] || '' })) : [],
+      orderId: raw.o,
+      activationCode: raw.k
+    };
+  }
+
+  function bytesToBase64Url(bytes) {
     let binary = '';
     bytes.forEach((b) => (binary += String.fromCharCode(b)));
     return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
-  function decodeState(str) {
+  function base64UrlToBytes(str) {
     const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
     const binary = atob(b64);
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    const json = new TextDecoder().decode(bytes);
-    return JSON.parse(json);
+    return bytes;
+  }
+
+  function encodeState(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    return bytesToBase64Url(bytes);
+  }
+
+  function decodeState(str) {
+    const bytes = base64UrlToBytes(str);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  async function encodeCompressed(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream !== 'undefined') {
+      const cs = new CompressionStream('deflate-raw');
+      const writer = cs.writable.getWriter();
+      writer.write(bytes);
+      writer.close();
+      const compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+      return { prefix: '#z=', data: bytesToBase64Url(compressed) };
+    }
+    return { prefix: '#c=', data: bytesToBase64Url(bytes) };
+  }
+
+  async function decodeCompressed(hash) {
+    if (hash.startsWith('#z=') && typeof DecompressionStream !== 'undefined') {
+      const bytes = base64UrlToBytes(hash.slice(3));
+      const ds = new DecompressionStream('deflate-raw');
+      const writer = ds.writable.getWriter();
+      writer.write(bytes);
+      writer.close();
+      const decompressed = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      return JSON.parse(new TextDecoder().decode(decompressed));
+    }
+    return decodeState(hash.slice(3));
   }
 
   function showToast(msg) {
@@ -85,13 +164,14 @@
   }
 
   // ---------- Load Initial State ----------
-  function loadInitialState() {
+  async function loadInitialState() {
     const hash = window.location.hash;
     const params = new URLSearchParams(window.location.search);
 
-    if (hash.startsWith('#c=')) {
+    if (hash.startsWith('#z=') || hash.startsWith('#c=')) {
       try {
-        const decoded = decodeState(hash.slice(3));
+        const raw = await decodeCompressed(hash);
+        const decoded = expandPayload(raw);
         state = { ...structuredClone(EMPTY_STATE), ...decoded };
         isSharedLinkLocked = !Paywall.verifyLinkPayload(decoded);
         enterCelebrationOnlyMode();
@@ -400,34 +480,35 @@
     reader.readAsDataURL(file);
   }
 
-  function copyShareableLink() {
+  async function copyShareableLink() {
     if (!Paywall.isUnlocked()) {
       openPaywallModal(false);
       return;
     }
 
-    // Prepare payload with activation token; if uploaded base64 photos make the URL huge (>18KB), warn user
     const orderId = Paywall.getOrCreateOrderId();
-    const payload = {
-      ...state,
-      orderId,
-      activationCode: Paywall.generateActivationCode(orderId)
-    };
-    let encoded = encodeState(payload);
+    const activationCode = Paywall.generateActivationCode(orderId);
+    let compact = compactPayload(state, orderId, activationCode);
+    let result = await encodeCompressed(compact);
 
-    if (encoded.length > 18000) {
-      // Strip inline base64 images from URL if too long, keeping external URLs
-      payload.photos = payload.photos.filter((p) => !p.url.startsWith('data:'));
-      encoded = encodeState(payload);
-      showToast('⚠️ Foto upload terlalu besar untuk URL. Gunakan link URL foto agar ikut terkirim!');
+    if (result.data.length > 14000 && compact.p) {
+      const externalOnly = compact.p.filter((item) => !item[0].startsWith('data:'));
+      compact = { ...compact, p: externalOnly.length ? externalOnly : undefined };
+      result = await encodeCompressed(compact);
+      showToast('⚠️ Foto upload terlalu besar untuk URL. Gunakan link URL foto agar link tetap pendek!');
     }
 
     const baseUrl = window.location.href.split('#')[0].split('?')[0];
-    const shareUrl = `${baseUrl}#c=${encoded}`;
+    const nameSlug = (state.recipientName || 'Spesial')
+      .trim()
+      .replace(/[^a-zA-Z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .slice(0, 28);
+    const shareUrl = `${baseUrl}?untuk=${encodeURIComponent(nameSlug)}${result.prefix}${result.data}`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast('✅ Link perayaan berhasil disalin! Siap dikirim ke penerima.');
+        showToast(`✅ Link untuk ${state.recipientName || 'penerima'} berhasil disalin!`);
       });
     } else {
       prompt('Salin link perayaan ini:', shareUrl);
@@ -617,8 +698,8 @@
   }
 
   // ---------- Init ----------
-  document.addEventListener('DOMContentLoaded', () => {
-    loadInitialState();
+  document.addEventListener('DOMContentLoaded', async () => {
+    await loadInitialState();
     syncEditorFromState();
     renderCelebration();
     bindEditorEvents();
