@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="pastel">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: https:; connect-src 'self';" />
+  <title>HBDin — Studio Perayaan Ulang Tahun Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Particle & Balloon Layers -->
+  <canvas id="confetti-canvas"></canvas>
+  <div id="balloon-layer"></div>
+
+  <!-- Studio Header -->
+  <header class="app-header">
+    <div class="brand">
+      <span>🎂 HBDin</span>
+      <span id="access-status-pill" class="status-pill locked">🔒 Mode Demo</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-open-paywall" class="btn btn-primary btn-sm" type="button">🔓 Aktifkan Website</button>
+      <button id="btn-reset-demo" class="btn btn-secondary btn-sm" type="button">↺ Reset</button>
+      <button id="btn-preview-full" class="btn btn-secondary btn-sm" type="button">👁️ Mode Penerima</button>
+      <button id="btn-copy-link" class="btn btn-primary btn-sm" type="button">🔗 Salin Link Unik</button>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <!-- Left Panel: Customizer Editor -->
+    <aside id="editor-panel" class="editor-panel locked">
+      <div id="editor-lock-banner" class="editor-lock-banner">
+        <h4>🔒 Mode Demo — Editor Terkunci</h4>
+        <p>Anda dapat melihat pratinjau di sebelah kanan. Lakukan pembayaran untuk membuka kustomisasi penuh &amp; bagikan link unik!</p>
+        <button id="btn-unlock-from-banner" class="btn btn-primary btn-sm" type="button" style="width:100%;">🔓 Bayar &amp; Masukkan Kode Akses</button>
+      </div>
+
+      <div class="editor-fields-wrap">
+      <div class="editor-tabs">
+        <button class="tab-btn active" data-tab="ucapan" type="button">✍️ Ucapan</button>
+        <button class="tab-btn" data-tab="tema" type="button">🎨 Tema</button>
+        <button class="tab-btn" data-tab="foto" type="button">📸 Foto</button>
+        <button class="tab-btn" data-tab="fitur" type="button">🎁 Fitur</button>
+      </div>
+
+      <!-- Tab 1: Ucapan -->
+      <div id="tab-ucapan" class="tab-content active">
+        <div class="form-group">
+          <label for="input-recipient">Nama Penerima Ulang Tahun</label>
+          <input id="input-recipient" class="form-control" type="text" placeholder="Contoh: Alya Putri" />
+        </div>
+        <div class="form-group">
+          <label for="input-age">Usia (Opsional)</label>
+          <input id="input-age" class="form-control" type="text" placeholder="Contoh: 23" />
+        </div>
+        <div class="form-group">
+          <label for="input-sender">Nama Pengirim</label>
+          <input id="input-sender" class="form-control" type="text" placeholder="Contoh: Sahabatmu, Raka" />
+        </div>
+        <div class="form-group">
+          <label for="input-message">Pesan & Doa Ulang Tahun</label>
+          <textarea id="input-message" class="form-control" placeholder="Tulis ucapan spesialmu di sini..."></textarea>
+        </div>
+      </div>
+
+      <!-- Tab 2: Tema & Musik -->
+      <div id="tab-tema" class="tab-content">
+        <div class="form-group">
+          <label>Pilih Tema Visual</label>
+          <div class="theme-grid">
+            <button type="button" class="theme-card selected" data-theme="pastel">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #ff5c8a, #845ef7);"></div>
+              <div class="theme-name">Pastel Dream</div>
+            </button>
+            <button type="button" class="theme-card" data-theme="luxury">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #0f111a, #d4af37);"></div>
+              <div class="theme-name">Royal Gold</div>
+            </button>
+            <button type="button" class="theme-card" data-theme="neon">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #090414, #00f5d4, #f72585);"></div>
+              <div class="theme-name">Neon Party</div>
+            </button>
+            <button type="button" class="theme-card" data-theme="retro">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #fdf6e3, #e05a47, #e9b44c);"></div>
+              <div class="theme-name">Retro Polaroid</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1.2rem;">
+          <label for="input-music">Musik Latar (8 Pilihan + Link Sendiri)</label>
+          <select id="input-music" class="form-control">
+            <option value="happy_birthday">🎵 Happy Birthday (Klasik)</option>
+            <option value="music_box">✨ Music Box (Lembut)</option>
+            <option value="party_upbeat">🥳 Party Upbeat (Ceria)</option>
+            <option value="romantic_piano">💖 Romantic Piano (Hangat &amp; Manis)</option>
+            <option value="jazz_lounge">🎷 Jazz Lounge (Santai &amp; Elegan)</option>
+            <option value="retro_arcade">🕹️ Retro 8-Bit Party (Nostalgia)</option>
+            <option value="chill_lofi">☕ Chill Lo-Fi (Kalem &amp; Estetik)</option>
+            <option value="celebration_fanfare">🎺 Celebration Fanfare (Meriah)</option>
+            <option value="custom_url">🔗 Link MP3 / Audio Sendiri</option>
+            <option value="none">🔇 Tanpa Musik</option>
+          </select>
+        </div>
+
+        <div id="custom-music-url-group" class="form-group" style="display:none;">
+          <label for="input-custom-music-url">URL File Audio (.mp3 / .ogg)</label>
+          <input id="input-custom-music-url" class="form-control" type="url" placeholder="https://contoh.com/lagu-ulang-tahun.mp3" />
+        </div>
+      </div>
+
+      <!-- Tab 3: Galeri Foto -->
+      <div id="tab-foto" class="tab-content">
+        <div id="photo-upload-box" class="photo-upload-box">
+          <div style="font-size:1.5rem;margin-bottom:0.25rem;">📤</div>
+          <div style="font-size:0.85rem;font-weight:700;">Klik untuk Upload Foto Kenangan</div>
+          <div style="font-size:0.75rem;color:#6b5b7b;">Otomatis dikompres agar ringan</div>
+          <input id="input-photo-file" type="file" accept="image/*" multiple hidden />
+        </div>
+
+        <div class="form-group">
+          <label for="input-photo-url">Atau Tambah dari URL Gambar (Disarankan untuk Share Link)</label>
+          <div style="display:flex;gap:0.4rem;">
+            <input id="input-photo-url" class="form-control" type="url" placeholder="https://..." />
+            <button id="btn-add-photo-url" class="btn btn-secondary btn-sm" type="button">Tambah</button>
+          </div>
+        </div>
+
+        <div id="editor-photo-list" class="editor-photo-list"></div>
+      </div>
+
+      <!-- Tab 4: Fitur Interaktif & Kado -->
+      <div id="tab-fitur" class="tab-content">
+        <div class="form-group">
+          <label><input id="toggle-cake" type="checkbox" checked /> 🎂 Kue Ulang Tahun & Tiup Lilin</label>
+        </div>
+        <div class="form-group">
+          <label for="input-cake-wish">Pesan Kejutan Setelah Lilin Ditiup</label>
+          <input id="input-cake-wish" class="form-control" type="text" />
+        </div>
+
+        <hr style="border:none;border-top:1px solid #ece8f0;margin:1rem 0;" />
+
+        <div class="form-group">
+          <label><input id="toggle-gift" type="checkbox" checked /> 🎁 Kotak Kado Virtual</label>
+        </div>
+        <div class="form-group">
+          <label for="input-gift-title">Judul Kejutan Kado</label>
+          <input id="input-gift-title" class="form-control" type="text" />
+        </div>
+        <div class="form-group">
+          <label for="input-gift-message">Isi Kado / Voucher</label>
+          <textarea id="input-gift-message" class="form-control"></textarea>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #ece8f0;margin:1rem 0;" />
+
+        <div class="form-group">
+          <label><input id="toggle-gallery" type="checkbox" checked /> 📸 Galeri Foto Polaroid</label>
+        </div>
+        <div class="form-group">
+          <label><input id="toggle-guestbook" type="checkbox" checked /> 💌 Buku Tamu / Ucapan Teman</label>
+        </div>
+      </div>
+      </div><!-- /.editor-fields-wrap -->
+    </aside>
+
+    <!-- Right Panel / Full Celebration View -->
+    <section class="preview-stage">
+      <div class="celebration-container">
+        <!-- Toolbar -->
+        <div class="celebration-toolbar">
+          <button id="btn-toggle-music" class="music-pill" type="button">
+            <span class="music-dot"></span>
+            <span id="music-label">Putar Musik 🎵</span>
+          </button>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="btn-party-pop" class="music-pill" type="button">🎉 Confetti & Balon</button>
+            <button id="btn-open-studio" class="music-pill" type="button" style="display:none;">✏️ Edit / Buat Sendiri</button>
+          </div>
+        </div>
+
+        <!-- Hero Card -->
+        <article class="hero-card">
+          <div id="view-age" class="age-pill">🎉 Merayakan Usia ke-23</div>
+          <h1 id="view-title" class="hero-title">Selamat Ulang Tahun!</h1>
+          <p id="view-message" class="hero-subtitle"></p>
+          <div id="view-sender" class="sender-tag"></div>
+        </article>
+
+        <!-- Interactive Cake -->
+        <section id="section-cake" class="section-card">
+          <h2 class="section-title">🎂 Buat Harapan & Tiup Lilin</h2>
+          <p class="section-desc">Klik setiap lilin, gunakan tombol di bawah, atau tiup langsung ke mikrofonmu!</p>
+
+          <div class="cake-stage">
+            <div class="cake-wrapper">
+              <div id="candles-row" class="candles-row"></div>
+              <div class="cake-tier-top"></div>
+              <div class="cake-tier-bottom"></div>
+              <div class="cake-plate"></div>
+            </div>
+
+            <div class="cake-controls">
+              <button id="btn-blow-candles" class="btn btn-accent" type="button">🌬️ Tiup Semua Lilin</button>
+              <button id="btn-mic-blow" class="btn btn-outline" type="button">🎤 Tiup Pakai Mikrofon</button>
+              <button id="btn-relight-candles" class="btn btn-outline" type="button">🔥 Nyalakan Lagi</button>
+            </div>
+
+            <div id="wish-unlocked-banner" class="wish-unlocked-banner"></div>
+          </div>
+        </section>
+
+        <!-- Interactive Gift Box -->
+        <section id="section-gift" class="section-card">
+          <h2 class="section-title">🎁 Ada Kado Spesial Untukmu</h2>
+          <p id="gift-tap-hint" class="section-desc">Ketuk kotak kado 3x untuk membukanya!</p>
+
+          <div class="gift-stage">
+            <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Buka Kado">🎁</button>
+            <div id="gift-reveal" class="gift-reveal">
+              <h3 id="view-gift-title" style="margin-bottom:0.5rem;"></h3>
+              <p id="view-gift-message" style="line-height:1.6;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Polaroid Photo Gallery -->
+        <section id="section-gallery" class="section-card">
+          <h2 class="section-title">📸 Galeri Kenangan</h2>
+          <p class="section-desc">Kumpulan momen indah yang tak terlupakan</p>
+          <div id="view-gallery-grid" class="gallery-grid"></div>
+        </section>
+
+        <!-- Guestbook / Buku Tamu -->
+        <section id="section-guestbook" class="section-card">
+          <h2 class="section-title">💌 Buku Tamu & Ucapan</h2>
+          <p class="section-desc">Tulis doa dan ucapan terbaikmu di sini!</p>
+
+          <form id="guestbook-form" class="guestbook-form">
+            <input id="gb-author" class="form-control" type="text" placeholder="Namamu..." required />
+            <textarea id="gb-text" class="form-control" placeholder="Tulis ucapan ulang tahun..." required style="min-height:70px;"></textarea>
+            <button class="btn btn-accent" type="submit">Kirim Ucapan ✨</button>
+          </form>
+
+          <div id="view-guestbook-list" class="guestbook-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Paywall / Activation Modal -->
+  <div id="paywall-overlay" class="paywall-overlay">
+    <div class="paywall-modal">
+      <button id="btn-close-paywall" class="paywall-close" type="button" aria-label="Tutup">✕</button>
+      <span class="paywall-badge">🔒 Aktivasi Website Perayaan</span>
+      <h2 id="paywall-title" style="font-size:1.35rem;margin-bottom:0.25rem;">Aktifkan Untuk Mulai Custom &amp; Share</h2>
+      <div id="paywall-price" class="paywall-price">Rp 29.000</div>
+      <p id="paywall-subtitle" style="font-size:0.86rem;color:#6b5b7b;line-height:1.5;">
+        Sekali bayar untuk membuka penuh Studio Editor, upload foto kenangan, custom kado, dan bagikan link unik ke penerima.
+      </p>
+
+      <div class="paywall-box">
+        <div><strong>Kode Order Anda:</strong> <span id="paywall-order-id" style="color:#ff5c8a;font-weight:800;">RYK-0000</span></div>
+        <div id="paywall-bank-info" style="margin-top:0.35rem;color:#3d3347;"></div>
+      </div>
+
+      <a id="btn-wa-pay" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-bottom:0.9rem;">
+        💬 Bayar &amp; Konfirmasi via WhatsApp
+      </a>
+
+      <form id="activation-form" style="border-top:1px solid #ece8f0;padding-top:0.9rem;">
+        <label for="input-activation-code" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">
+          Sudah punya Kode Aktivasi dari Admin?
+        </label>
+        <div style="display:flex;gap:0.5rem;">
+          <input id="input-activation-code" class="form-control" type="text" placeholder="Contoh: AKT-XXXXX" required />
+          <button class="btn btn-accent" type="submit">Buka</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/cake.js"></script>
+  <script src="js/paywall.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

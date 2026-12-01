@@ -1,0 +1,7 @@
+# Jangan pernah upload panel admin ke repository publik!
+admin-private.html
+
+# File editor/OS lokal
+.vscode/
+.DS_Store
+Thumbs.db
