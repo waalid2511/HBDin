@@ -90,7 +90,7 @@ const BirthdayCake = (() => {
 
       const dataArray = new Uint8Array(analyser.frequencyBinCount);
       micActive = true;
-      if (statusCallback) statusCallback(true, 'Mikrofon aktif! Tiup ke arah mikrofon sekarang 🌬️');
+      if (statusCallback) statusCallback(true, 'Mikrofon aktif. Tiup ke arah mikrofon sekarang.');
 
       function checkVolume() {
         if (!micActive) {
@@ -104,7 +104,7 @@ const BirthdayCake = (() => {
 
         if (avg > 48) {
           blowAll();
-          if (statusCallback) statusCallback(false, 'Yeay! Lilin berhasil ditiup! 🎉');
+          if (statusCallback) statusCallback(false, 'Lilin berhasil ditiup.');
           return;
         }
         requestAnimationFrame(checkVolume);

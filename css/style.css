@@ -14,12 +14,12 @@
   --accent-hover: #e64473;
   --accent-soft: rgba(255, 92, 138, 0.14);
   --accent-2: #845ef7;
-  --card-bg: rgba(255, 255, 255, 0.88);
-  --card-border: rgba(255, 92, 138, 0.2);
-  --shadow: 0 12px 35px rgba(132, 94, 247, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(0, 0, 0, 0.07);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --radius: 20px;
+  --radius: 16px;
 }
 
 [data-theme="luxury"] {
@@ -706,18 +706,25 @@ body.celebration-only .preview-stage {
 }
 
 .gift-box-btn {
-  background: none;
-  border: none;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  border-radius: 14px;
+  padding: 0.95rem 2.2rem;
   cursor: pointer;
-  font-size: 5rem;
-  line-height: 1;
-  transition: transform 0.2s;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
   display: inline-block;
   user-select: none;
 }
 
 .gift-box-btn:hover {
-  transform: scale(1.08);
+  transform: translateY(-2px);
+  background: var(--accent);
+  color: #fff;
 }
 
 .gift-box-btn.shake {

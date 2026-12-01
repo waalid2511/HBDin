@@ -14,21 +14,21 @@
     theme: 'pastel',
     music: 'happy_birthday',
     customMusicUrl: '',
-    cakeWish: 'Make a wish! Semoga semua harapan baikmu tahun ini terkabul! ✨🎂',
-    giftTitle: '🎁 Voucher Traktir Makan Malam!',
+    cakeWish: 'Make a wish! Semoga semua harapan baikmu tahun ini terkabul.',
+    giftTitle: 'Voucher Traktir Makan Malam',
     giftMessage:
-      'Kamu berhak menukarkan kado ini untuk makan malam spesial di restoran favoritmu kapan pun kamu mau. Tunjukkan halaman ini ke pengirim ya! 🥳',
+      'Kamu berhak menukarkan kado ini untuk makan malam spesial di restoran favoritmu kapan pun kamu mau. Tunjukkan halaman ini ke pengirim ya.',
     enableCake: true,
     enableGift: true,
     enableGallery: true,
     photos: [
       {
         url: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=75',
-        caption: 'Momen seru kita bersama 🎉'
+        caption: 'Momen seru kita bersama'
       },
       {
         url: 'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=600&q=75',
-        caption: 'Selalu bahagia terus ya! ✨'
+        caption: 'Selalu bahagia terus ya'
       }
     ]
   };
@@ -227,7 +227,7 @@
 
   function handleBalloonPop() {
     balloonsPopped++;
-    showToast(`🎈 Balon meletus! (${balloonsPopped} balon)`);
+    showToast(`Balon meletus (${balloonsPopped} balon)`);
   }
 
   // ---------- Render Celebration View ----------
@@ -237,7 +237,7 @@
 
     // Hero
     const ageEl = document.getElementById('view-age');
-    ageEl.textContent = state.age ? `🎉 Merayakan Usia ke-${state.age}` : '🎉 Hari Spesialmu';
+    ageEl.textContent = state.age ? `Merayakan Usia ke-${state.age}` : 'Hari Spesialmu';
     ageEl.style.display = state.age ? 'inline-block' : 'none';
 
     document.getElementById('view-title').textContent = state.recipientName
@@ -248,19 +248,19 @@
 
     // Music label
     const trackNames = {
-      happy_birthday: 'Lagu: Happy Birthday 🎵',
-      music_box: 'Lagu: Music Box ✨',
-      party_upbeat: 'Lagu: Party Upbeat 🥳',
-      romantic_piano: 'Lagu: Romantic Piano 💖',
-      jazz_lounge: 'Lagu: Jazz Lounge 🎷',
-      retro_arcade: 'Lagu: Retro 8-Bit 🕹️',
-      chill_lofi: 'Lagu: Chill Lo-Fi ☕',
-      celebration_fanfare: 'Lagu: Fanfare 🎺',
-      custom_url: 'Lagu: Custom Audio 🔗',
-      none: 'Musik: Nonaktif 🔇'
+      happy_birthday: 'Lagu: Happy Birthday',
+      music_box: 'Lagu: Music Box',
+      party_upbeat: 'Lagu: Party Upbeat',
+      romantic_piano: 'Lagu: Romantic Piano',
+      jazz_lounge: 'Lagu: Jazz Lounge',
+      retro_arcade: 'Lagu: Retro 8-Bit',
+      chill_lofi: 'Lagu: Chill Lo-Fi',
+      celebration_fanfare: 'Lagu: Fanfare',
+      custom_url: 'Lagu: Custom Audio',
+      none: 'Musik: Nonaktif'
     };
     const musicLabel = document.getElementById('music-label');
-    if (musicLabel) musicLabel.textContent = trackNames[state.music] || 'Putar Musik 🎵';
+    if (musicLabel) musicLabel.textContent = trackNames[state.music] || 'Putar Musik';
     BirthdayAudio.setTrack(state.music, state.customMusicUrl);
 
     // Cake Section
@@ -416,7 +416,7 @@
       const urlInput = document.getElementById('input-photo-url');
       const url = urlInput.value.trim();
       if (!url) return;
-      state.photos.push({ url, caption: 'Momen Spesial ✨' });
+      state.photos.push({ url, caption: 'Momen Spesial' });
       urlInput.value = '';
       saveDraft();
       renderEditorPhotos();
@@ -429,7 +429,7 @@
     fileInput.addEventListener('change', (e) => {
       Array.from(e.target.files).forEach((file) => {
         compressImage(file, 520, 0.72, (dataUrl) => {
-          state.photos.push({ url: dataUrl, caption: 'Kenangan Manis 💖' });
+          state.photos.push({ url: dataUrl, caption: 'Kenangan Manis' });
           saveDraft();
           renderEditorPhotos();
           renderCelebration();
@@ -495,7 +495,7 @@
       const externalOnly = compact.p.filter((item) => !item[0].startsWith('data:'));
       compact = { ...compact, p: externalOnly.length ? externalOnly : undefined };
       result = await encodeCompressed(compact);
-      showToast('⚠️ Foto upload terlalu besar untuk URL. Gunakan link URL foto agar link tetap pendek!');
+      showToast('Foto upload terlalu besar untuk URL. Gunakan link URL foto agar link tetap pendek.');
     }
 
     const baseUrl = window.location.href.split('#')[0].split('?')[0];
@@ -508,7 +508,7 @@
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast(`✅ Link untuk ${state.recipientName || 'penerima'} berhasil disalin!`);
+        showToast(`Link untuk ${state.recipientName || 'penerima'} berhasil disalin.`);
       });
     } else {
       prompt('Salin link perayaan ini:', shareUrl);
@@ -552,7 +552,7 @@
     const micBtn = document.getElementById('btn-mic-blow');
     micBtn.addEventListener('click', () => {
       BirthdayCake.startMicDetection((active, msg) => {
-        micBtn.textContent = active ? '🛑 Matikan Mikrofon' : '🎤 Tiup Pakai Mikrofon';
+        micBtn.textContent = active ? 'Matikan Mikrofon' : 'Tiup Pakai Mikrofon';
         if (msg) showToast(msg);
       });
     });
@@ -575,7 +575,7 @@
         giftHint.textContent = `Ketuk ${remaining}x lagi untuk membuka kado!`;
       } else {
         giftOpened = true;
-        giftBtn.textContent = '🎊';
+        giftBtn.textContent = 'Kado Terbuka';
         giftHint.textContent = 'Kado terbuka!';
         giftReveal.classList.add('visible');
         PartyFX.launchConfetti(90);
@@ -597,7 +597,7 @@
     if (openPaywallBtn) openPaywallBtn.style.display = unlocked ? 'none' : 'inline-flex';
     if (statusPill) {
       statusPill.className = 'status-pill ' + (unlocked ? 'unlocked' : 'locked');
-      statusPill.textContent = unlocked ? '✅ Aktif' : '🔒 Mode Demo';
+      statusPill.textContent = unlocked ? 'Aktif' : 'Mode Demo';
     }
   }
 
@@ -654,18 +654,18 @@
     document.getElementById('btn-wa-pay').addEventListener('click', () => {
       const payerName = payerNameInput.value.trim();
       if (!payerName) {
-        showToast('⚠️ Isi Nama Pengirim / Pembayar terlebih dahulu!');
+        showToast('Isi Nama Pengirim / Pembayar terlebih dahulu.');
         payerNameInput.focus();
         return;
       }
       if (!hasPaymentProof) {
-        showToast('⚠️ Upload bukti pembayaran (screenshot DANA) terlebih dahulu!');
+        showToast('Upload bukti pembayaran (screenshot DANA) terlebih dahulu.');
         proofInput.focus();
         return;
       }
       const waUrl = Paywall.getWhatsAppUrl(state.recipientName, payerName);
       window.open(waUrl, '_blank', 'noopener,noreferrer');
-      showToast('💬 WhatsApp terbuka! Jangan lupa kirimkan gambar bukti transfernya di chat.');
+      showToast('WhatsApp terbuka. Jangan lupa kirimkan gambar bukti transfernya di chat.');
     });
 
     document.getElementById('activation-form').addEventListener('submit', (e) => {
@@ -690,9 +690,9 @@
         updatePaywallUI();
         PartyFX.launchConfetti(110);
         BirthdayAudio.playSparkle();
-        showToast('🎉 Website berhasil diaktifkan! Silakan isi ucapan & foto Anda.');
+        showToast('Website berhasil diaktifkan. Silakan isi ucapan dan foto Anda.');
       } else {
-        showToast('❌ Kode aktivasi salah. Cek kembali atau hubungi Admin.');
+        showToast('Kode aktivasi salah. Cek kembali atau hubungi Admin.');
       }
     });
   }

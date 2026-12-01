@@ -18,14 +18,14 @@
   <!-- Studio Header -->
   <header class="app-header">
     <div class="brand">
-      <span>🎂 HBDin</span>
-      <span id="access-status-pill" class="status-pill locked">🔒 Mode Demo</span>
+      <span>HBDin</span>
+      <span id="access-status-pill" class="status-pill locked">Mode Demo</span>
     </div>
     <div class="header-actions">
-      <button id="btn-open-paywall" class="btn btn-primary btn-sm" type="button">🔓 Aktifkan Website</button>
-      <button id="btn-reset-demo" class="btn btn-secondary btn-sm" type="button">↺ Reset</button>
-      <button id="btn-preview-full" class="btn btn-secondary btn-sm" type="button">👁️ Mode Penerima</button>
-      <button id="btn-copy-link" class="btn btn-primary btn-sm" type="button">🔗 Salin Link Unik</button>
+      <button id="btn-open-paywall" class="btn btn-primary btn-sm" type="button">Aktifkan Website</button>
+      <button id="btn-reset-demo" class="btn btn-secondary btn-sm" type="button">Reset</button>
+      <button id="btn-preview-full" class="btn btn-secondary btn-sm" type="button">Mode Penerima</button>
+      <button id="btn-copy-link" class="btn btn-primary btn-sm" type="button">Salin Link</button>
     </div>
   </header>
 
@@ -33,17 +33,17 @@
     <!-- Left Panel: Customizer Editor -->
     <aside id="editor-panel" class="editor-panel locked">
       <div id="editor-lock-banner" class="editor-lock-banner">
-        <h4>🔒 Mode Demo — Editor Terkunci</h4>
-        <p>Anda dapat melihat pratinjau di sebelah kanan. Lakukan pembayaran untuk membuka kustomisasi penuh &amp; bagikan link unik!</p>
-        <button id="btn-unlock-from-banner" class="btn btn-primary btn-sm" type="button" style="width:100%;">🔓 Bayar &amp; Masukkan Kode Akses</button>
+        <h4>Mode Demo — Editor Terkunci</h4>
+        <p>Anda dapat melihat pratinjau di sebelah kanan. Selesaikan pembayaran untuk membuka kustomisasi penuh dan membagikan link.</p>
+        <button id="btn-unlock-from-banner" class="btn btn-primary btn-sm" type="button" style="width:100%;">Bayar &amp; Masukkan Kode Akses</button>
       </div>
 
       <div class="editor-fields-wrap">
       <div class="editor-tabs">
-        <button class="tab-btn active" data-tab="ucapan" type="button">✍️ Ucapan</button>
-        <button class="tab-btn" data-tab="tema" type="button">🎨 Tema</button>
-        <button class="tab-btn" data-tab="foto" type="button">📸 Foto</button>
-        <button class="tab-btn" data-tab="fitur" type="button">🎁 Fitur</button>
+        <button class="tab-btn active" data-tab="ucapan" type="button">Ucapan</button>
+        <button class="tab-btn" data-tab="tema" type="button">Tema</button>
+        <button class="tab-btn" data-tab="foto" type="button">Foto</button>
+        <button class="tab-btn" data-tab="fitur" type="button">Fitur</button>
       </div>
 
       <!-- Tab 1: Ucapan -->
@@ -93,16 +93,16 @@
         <div class="form-group" style="margin-top: 1.2rem;">
           <label for="input-music">Musik Latar (8 Pilihan + Link Sendiri)</label>
           <select id="input-music" class="form-control">
-            <option value="happy_birthday">🎵 Happy Birthday (Klasik)</option>
-            <option value="music_box">✨ Music Box (Lembut)</option>
-            <option value="party_upbeat">🥳 Party Upbeat (Ceria)</option>
-            <option value="romantic_piano">💖 Romantic Piano (Hangat &amp; Manis)</option>
-            <option value="jazz_lounge">🎷 Jazz Lounge (Santai &amp; Elegan)</option>
-            <option value="retro_arcade">🕹️ Retro 8-Bit Party (Nostalgia)</option>
-            <option value="chill_lofi">☕ Chill Lo-Fi (Kalem &amp; Estetik)</option>
-            <option value="celebration_fanfare">🎺 Celebration Fanfare (Meriah)</option>
-            <option value="custom_url">🔗 Link MP3 / Audio Sendiri</option>
-            <option value="none">🔇 Tanpa Musik</option>
+            <option value="happy_birthday">Happy Birthday (Klasik)</option>
+            <option value="music_box">Music Box (Lembut)</option>
+            <option value="party_upbeat">Party Upbeat (Ceria)</option>
+            <option value="romantic_piano">Romantic Piano (Hangat)</option>
+            <option value="jazz_lounge">Jazz Lounge (Elegan)</option>
+            <option value="retro_arcade">Retro 8-Bit (Nostalgia)</option>
+            <option value="chill_lofi">Chill Lo-Fi (Kalem)</option>
+            <option value="celebration_fanfare">Celebration Fanfare (Meriah)</option>
+            <option value="custom_url">Link MP3 / Audio Sendiri</option>
+            <option value="none">Tanpa Musik</option>
           </select>
         </div>
 
@@ -115,9 +115,8 @@
       <!-- Tab 3: Galeri Foto -->
       <div id="tab-foto" class="tab-content">
         <div id="photo-upload-box" class="photo-upload-box">
-          <div style="font-size:1.5rem;margin-bottom:0.25rem;">📤</div>
           <div style="font-size:0.85rem;font-weight:700;">Klik untuk Upload Foto Kenangan</div>
-          <div style="font-size:0.75rem;color:#6b5b7b;">Otomatis dikompres agar ringan</div>
+          <div style="font-size:0.75rem;color:#6b5b7b;margin-top:0.2rem;">Otomatis dikompres agar ringan</div>
           <input id="input-photo-file" type="file" accept="image/*" multiple hidden />
         </div>
 
@@ -135,7 +134,7 @@
       <!-- Tab 4: Fitur Interaktif & Kado -->
       <div id="tab-fitur" class="tab-content">
         <div class="form-group">
-          <label><input id="toggle-cake" type="checkbox" checked /> 🎂 Kue Ulang Tahun & Tiup Lilin</label>
+          <label><input id="toggle-cake" type="checkbox" checked /> Kue Ulang Tahun &amp; Tiup Lilin</label>
         </div>
         <div class="form-group">
           <label for="input-cake-wish">Pesan Kejutan Setelah Lilin Ditiup</label>
@@ -145,7 +144,7 @@
         <hr style="border:none;border-top:1px solid #ece8f0;margin:1rem 0;" />
 
         <div class="form-group">
-          <label><input id="toggle-gift" type="checkbox" checked /> 🎁 Kotak Kado Virtual</label>
+          <label><input id="toggle-gift" type="checkbox" checked /> Kotak Kado Virtual</label>
         </div>
         <div class="form-group">
           <label for="input-gift-title">Judul Kejutan Kado</label>
@@ -159,7 +158,7 @@
         <hr style="border:none;border-top:1px solid #ece8f0;margin:1rem 0;" />
 
         <div class="form-group">
-          <label><input id="toggle-gallery" type="checkbox" checked /> 📸 Galeri Foto Polaroid</label>
+          <label><input id="toggle-gallery" type="checkbox" checked /> Galeri Foto Polaroid</label>
         </div>
       </div>
       </div><!-- /.editor-fields-wrap -->
@@ -172,18 +171,18 @@
         <div class="celebration-toolbar">
           <button id="btn-toggle-music" class="music-pill" type="button">
             <span class="music-dot"></span>
-            <span id="music-label">Putar Musik 🎵</span>
+            <span id="music-label">Putar Musik</span>
           </button>
 
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <button id="btn-party-pop" class="music-pill" type="button">🎉 Confetti & Balon</button>
-            <button id="btn-open-studio" class="music-pill" type="button" style="display:none;">✏️ Edit / Buat Sendiri</button>
+            <button id="btn-party-pop" class="music-pill" type="button">Confetti &amp; Balon</button>
+            <button id="btn-open-studio" class="music-pill" type="button" style="display:none;">Edit / Buat Sendiri</button>
           </div>
         </div>
 
         <!-- Hero Card -->
         <article class="hero-card">
-          <div id="view-age" class="age-pill">🎉 Merayakan Usia ke-23</div>
+          <div id="view-age" class="age-pill">Merayakan Usia ke-23</div>
           <h1 id="view-title" class="hero-title">Selamat Ulang Tahun!</h1>
           <p id="view-message" class="hero-subtitle"></p>
           <div id="view-sender" class="sender-tag"></div>
@@ -191,8 +190,8 @@
 
         <!-- Interactive Cake -->
         <section id="section-cake" class="section-card">
-          <h2 class="section-title">🎂 Buat Harapan & Tiup Lilin</h2>
-          <p class="section-desc">Klik setiap lilin, gunakan tombol di bawah, atau tiup langsung ke mikrofonmu!</p>
+          <h2 class="section-title">Buat Harapan &amp; Tiup Lilin</h2>
+          <p class="section-desc">Klik setiap lilin, gunakan tombol di bawah, atau tiup langsung ke mikrofon Anda.</p>
 
           <div class="cake-stage">
             <div class="cake-wrapper">
@@ -203,9 +202,9 @@
             </div>
 
             <div class="cake-controls">
-              <button id="btn-blow-candles" class="btn btn-accent" type="button">🌬️ Tiup Semua Lilin</button>
-              <button id="btn-mic-blow" class="btn btn-outline" type="button">🎤 Tiup Pakai Mikrofon</button>
-              <button id="btn-relight-candles" class="btn btn-outline" type="button">🔥 Nyalakan Lagi</button>
+              <button id="btn-blow-candles" class="btn btn-accent" type="button">Tiup Semua Lilin</button>
+              <button id="btn-mic-blow" class="btn btn-outline" type="button">Tiup Pakai Mikrofon</button>
+              <button id="btn-relight-candles" class="btn btn-outline" type="button">Nyalakan Lagi</button>
             </div>
 
             <div id="wish-unlocked-banner" class="wish-unlocked-banner"></div>
@@ -214,11 +213,11 @@
 
         <!-- Interactive Gift Box -->
         <section id="section-gift" class="section-card">
-          <h2 class="section-title">🎁 Ada Kado Spesial Untukmu</h2>
-          <p id="gift-tap-hint" class="section-desc">Ketuk kotak kado 3x untuk membukanya!</p>
+          <h2 class="section-title">Kado Spesial Untukmu</h2>
+          <p id="gift-tap-hint" class="section-desc">Ketuk kotak kado 3x untuk membukanya</p>
 
           <div class="gift-stage">
-            <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Buka Kado">🎁</button>
+            <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Buka Kado">Buka Kado</button>
             <div id="gift-reveal" class="gift-reveal">
               <h3 id="view-gift-title" style="margin-bottom:0.5rem;"></h3>
               <p id="view-gift-message" style="line-height:1.6;"></p>
@@ -228,7 +227,7 @@
 
         <!-- Polaroid Photo Gallery -->
         <section id="section-gallery" class="section-card">
-          <h2 class="section-title">📸 Galeri Kenangan</h2>
+          <h2 class="section-title">Galeri Kenangan</h2>
           <p class="section-desc">Kumpulan momen indah yang tak terlupakan</p>
           <div id="view-gallery-grid" class="gallery-grid"></div>
         </section>
@@ -240,7 +239,7 @@
   <div id="paywall-overlay" class="paywall-overlay">
     <div class="paywall-modal" style="max-height:92vh;overflow-y:auto;">
       <button id="btn-close-paywall" class="paywall-close" type="button" aria-label="Tutup">✕</button>
-      <span class="paywall-badge">🔒 Aktivasi Website Perayaan</span>
+      <span class="paywall-badge">Aktivasi Website Perayaan</span>
       <h2 id="paywall-title" style="font-size:1.35rem;margin-bottom:0.25rem;">Aktifkan Untuk Mulai Custom &amp; Share</h2>
       <div id="paywall-price" class="paywall-price">Rp 29.000</div>
       <p id="paywall-subtitle" style="font-size:0.86rem;color:#6b5b7b;line-height:1.5;">
@@ -264,7 +263,7 @@
       </div>
 
       <button id="btn-wa-pay" type="button" class="btn btn-primary" style="width:100%;margin-bottom:0.9rem;">
-        💬 Kirim Konfirmasi &amp; Bukti via WhatsApp
+        Kirim Konfirmasi &amp; Bukti via WhatsApp
       </button>
 
       <form id="activation-form" style="border-top:1px solid #ece8f0;padding-top:0.9rem;">

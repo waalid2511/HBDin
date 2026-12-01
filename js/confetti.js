@@ -8,7 +8,7 @@ const PartyFX = (() => {
   let animId = null;
 
   const COLORS = ['#ff5c8a', '#845ef7', '#ffd43b', '#00f5d4', '#ff922b', '#4dabf7'];
-  const BALLOON_NOTES = ['HBD! 🎉', 'Wish ✨', 'Joy 💖', 'Party 🥳', 'Love 💫'];
+  const BALLOON_NOTES = ['HBD', 'Wish', 'Joy', 'Party', 'Love'];
 
   function resize() {
     if (!canvas) return;
