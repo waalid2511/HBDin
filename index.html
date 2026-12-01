@@ -161,9 +161,6 @@
         <div class="form-group">
           <label><input id="toggle-gallery" type="checkbox" checked /> 📸 Galeri Foto Polaroid</label>
         </div>
-        <div class="form-group">
-          <label><input id="toggle-guestbook" type="checkbox" checked /> 💌 Buku Tamu / Ucapan Teman</label>
-        </div>
       </div>
       </div><!-- /.editor-fields-wrap -->
     </aside>
@@ -235,43 +232,40 @@
           <p class="section-desc">Kumpulan momen indah yang tak terlupakan</p>
           <div id="view-gallery-grid" class="gallery-grid"></div>
         </section>
-
-        <!-- Guestbook / Buku Tamu -->
-        <section id="section-guestbook" class="section-card">
-          <h2 class="section-title">💌 Buku Tamu & Ucapan</h2>
-          <p class="section-desc">Tulis doa dan ucapan terbaikmu di sini!</p>
-
-          <form id="guestbook-form" class="guestbook-form">
-            <input id="gb-author" class="form-control" type="text" placeholder="Namamu..." required />
-            <textarea id="gb-text" class="form-control" placeholder="Tulis ucapan ulang tahun..." required style="min-height:70px;"></textarea>
-            <button class="btn btn-accent" type="submit">Kirim Ucapan ✨</button>
-          </form>
-
-          <div id="view-guestbook-list" class="guestbook-list"></div>
-        </section>
       </div>
     </section>
   </main>
 
   <!-- Paywall / Activation Modal -->
   <div id="paywall-overlay" class="paywall-overlay">
-    <div class="paywall-modal">
+    <div class="paywall-modal" style="max-height:92vh;overflow-y:auto;">
       <button id="btn-close-paywall" class="paywall-close" type="button" aria-label="Tutup">✕</button>
       <span class="paywall-badge">🔒 Aktivasi Website Perayaan</span>
       <h2 id="paywall-title" style="font-size:1.35rem;margin-bottom:0.25rem;">Aktifkan Untuk Mulai Custom &amp; Share</h2>
       <div id="paywall-price" class="paywall-price">Rp 29.000</div>
       <p id="paywall-subtitle" style="font-size:0.86rem;color:#6b5b7b;line-height:1.5;">
-        Sekali bayar untuk membuka penuh Studio Editor, upload foto kenangan, custom kado, dan bagikan link unik ke penerima.
+        Transfer ke DANA di bawah, isi nama &amp; upload bukti pembayaran untuk konfirmasi ke WhatsApp Admin.
       </p>
 
       <div class="paywall-box">
         <div><strong>Kode Order Anda:</strong> <span id="paywall-order-id" style="color:#ff5c8a;font-weight:800;">RYK-0000</span></div>
-        <div id="paywall-bank-info" style="margin-top:0.35rem;color:#3d3347;"></div>
+        <div id="paywall-bank-info" style="margin-top:0.35rem;color:#3d3347;font-weight:700;"></div>
       </div>
 
-      <a id="btn-wa-pay" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-bottom:0.9rem;">
-        💬 Bayar &amp; Konfirmasi via WhatsApp
-      </a>
+      <div class="form-group">
+        <label for="pay-payer-name">Nama Pengirim / Pembayar *</label>
+        <input id="pay-payer-name" class="form-control" type="text" placeholder="Masukkan nama Anda..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="pay-proof-file">Upload Bukti Pembayaran (Screenshot Transfer DANA) *</label>
+        <input id="pay-proof-file" class="form-control" type="file" accept="image/*" />
+        <img id="pay-proof-preview" src="" alt="Preview Bukti" style="display:none;width:100%;max-height:150px;object-fit:contain;margin-top:0.5rem;border-radius:10px;border:1px solid #ece8f0;" />
+      </div>
+
+      <button id="btn-wa-pay" type="button" class="btn btn-primary" style="width:100%;margin-bottom:0.9rem;">
+        💬 Kirim Konfirmasi &amp; Bukti via WhatsApp
+      </button>
 
       <form id="activation-form" style="border-top:1px solid #ece8f0;padding-top:0.9rem;">
         <label for="input-activation-code" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">

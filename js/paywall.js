@@ -57,15 +57,16 @@ const Paywall = (() => {
     return payload.activationCode === generateActivationCode(payload.orderId);
   }
 
-  function getWhatsAppUrl(recipientName) {
+  function getWhatsAppUrl(recipientName, payerName) {
     const orderId = getOrCreateOrderId();
     const msg =
-      `Halo Admin HBDin! Saya ingin mengaktifkan website ulang tahun.\n` +
+      `Halo Admin HBDin! Saya ingin konfirmasi pembayaran aktivasi website.\n` +
+      `Nama Pembayar: *${payerName || '-'}*\n` +
       `Kode Order: *${orderId}*\n` +
       `Untuk: *${recipientName || '-'}*\n` +
       `Nominal: *${CONFIG.priceText}*\n` +
       `Metode: *DANA (087796988772)*\n\n` +
-      `Saya sudah transfer / ingin konfirmasi pembayaran, mohon kode aktivasinya ya kak.`;
+      `Berikut saya lampirkan bukti transfernya. Mohon kode aktivasinya ya kak.`;
     return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   }
 

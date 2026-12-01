@@ -4,7 +4,7 @@
  * Photo Gallery, Interactive Gift Box, and Guestbook.
  */
 (() => {
-  const DEFAULT_STATE = {
+  const DEMO_STATE = {
     id: 'demo-' + Math.random().toString(36).slice(2, 8),
     recipientName: 'Alya Putri',
     age: '23',
@@ -21,7 +21,6 @@
     enableCake: true,
     enableGift: true,
     enableGallery: true,
-    enableGuestbook: true,
     photos: [
       {
         url: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=75',
@@ -31,14 +30,29 @@
         url: 'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=600&q=75',
         caption: 'Selalu bahagia terus ya! ✨'
       }
-    ],
-    wishes: [
-      { author: 'Raka', text: 'Happy birthday Alya! Panjang umur & sehat selalu! 🎂', time: 'Baru saja' },
-      { author: 'Dina', text: 'Selamat ulang tahun! Ditunggu traktirannya hehe 🥳', time: '5 menit lalu' }
     ]
   };
 
-  let state = structuredClone(DEFAULT_STATE);
+  const EMPTY_STATE = {
+    id: 'hbd-' + Math.random().toString(36).slice(2, 8),
+    recipientName: '',
+    age: '',
+    senderName: '',
+    message: '',
+    theme: 'pastel',
+    music: 'happy_birthday',
+    customMusicUrl: '',
+    cakeWish: '',
+    giftTitle: '',
+    giftMessage: '',
+    enableCake: true,
+    enableGift: true,
+    enableGallery: true,
+    photos: []
+  };
+
+  let state = structuredClone(DEMO_STATE);
+  let hasPaymentProof = false;
   let giftTapCount = 0;
   let giftOpened = false;
   let balloonsPopped = 0;
@@ -78,12 +92,7 @@
     if (hash.startsWith('#c=')) {
       try {
         const decoded = decodeState(hash.slice(3));
-        state = { ...structuredClone(DEFAULT_STATE), ...decoded };
-        // Load any extra guestbook wishes saved locally for this celebration ID
-        const savedWishes = localStorage.getItem('rayakan_wishes_' + state.id);
-        if (savedWishes) {
-          state.wishes = JSON.parse(savedWishes);
-        }
+        state = { ...structuredClone(EMPTY_STATE), ...decoded };
         isSharedLinkLocked = !Paywall.verifyLinkPayload(decoded);
         enterCelebrationOnlyMode();
         return;
@@ -92,12 +101,19 @@
       }
     }
 
-    // Check if local draft exists
-    const draft = localStorage.getItem('rayakan_draft');
-    if (draft) {
-      try {
-        state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(draft) };
-      } catch (e) {}
+    if (Paywall.isUnlocked()) {
+      const draft = localStorage.getItem('rayakan_draft');
+      if (draft) {
+        try {
+          state = { ...structuredClone(EMPTY_STATE), ...JSON.parse(draft) };
+        } catch (e) {
+          state = structuredClone(EMPTY_STATE);
+        }
+      } else {
+        state = structuredClone(EMPTY_STATE);
+      }
+    } else {
+      state = structuredClone(DEMO_STATE);
     }
 
     if (params.get('view') === '1') {
@@ -144,7 +160,9 @@
     ageEl.textContent = state.age ? `🎉 Merayakan Usia ke-${state.age}` : '🎉 Hari Spesialmu';
     ageEl.style.display = state.age ? 'inline-block' : 'none';
 
-    document.getElementById('view-title').textContent = `Selamat Ulang Tahun, ${state.recipientName || 'Sahabat'}!`;
+    document.getElementById('view-title').textContent = state.recipientName
+      ? `Selamat Ulang Tahun, ${state.recipientName}!`
+      : 'Selamat Ulang Tahun!';
     document.getElementById('view-message').textContent = state.message || '';
     document.getElementById('view-sender').textContent = state.senderName ? `— Dari ${state.senderName}` : '';
 
@@ -190,33 +208,6 @@
       `;
       galleryGrid.appendChild(card);
     });
-
-    // Guestbook Section
-    const gbSec = document.getElementById('section-guestbook');
-    gbSec.style.display = state.enableGuestbook ? 'block' : 'none';
-    renderGuestbook();
-  }
-
-  function renderGuestbook() {
-    const list = document.getElementById('view-guestbook-list');
-    if (!list) return;
-    list.innerHTML = '';
-    if (!state.wishes || state.wishes.length === 0) {
-      list.innerHTML = '<p style="text-align:center;color:var(--text-secondary);font-size:0.9rem;">Belum ada ucapan. Jadilah yang pertama menulis!</p>';
-      return;
-    }
-    state.wishes.forEach((w) => {
-      const item = document.createElement('div');
-      item.className = 'wish-item';
-      item.innerHTML = `
-        <div class="wish-header">
-          <span>${escapeHtml(w.author)}</span>
-          <span style="opacity:0.7;font-weight:500;">${escapeHtml(w.time || '')}</span>
-        </div>
-        <div class="wish-text">${escapeHtml(w.text)}</div>
-      `;
-      list.appendChild(item);
-    });
   }
 
   function escapeHtml(str) {
@@ -244,7 +235,6 @@
     document.getElementById('toggle-cake').checked = state.enableCake;
     document.getElementById('toggle-gift').checked = state.enableGift;
     document.getElementById('toggle-gallery').checked = state.enableGallery;
-    document.getElementById('toggle-guestbook').checked = state.enableGuestbook;
 
     document.querySelectorAll('.theme-card').forEach((card) => {
       card.classList.toggle('selected', card.dataset.theme === state.theme);
@@ -319,8 +309,7 @@
     const toggles = [
       ['toggle-cake', 'enableCake'],
       ['toggle-gift', 'enableGift'],
-      ['toggle-gallery', 'enableGallery'],
-      ['toggle-guestbook', 'enableGuestbook']
+      ['toggle-gallery', 'enableGallery']
     ];
     toggles.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -384,12 +373,12 @@
 
     document.getElementById('btn-copy-link').addEventListener('click', copyShareableLink);
     document.getElementById('btn-reset-demo').addEventListener('click', () => {
-      state = structuredClone(DEFAULT_STATE);
+      state = structuredClone(Paywall.isUnlocked() ? EMPTY_STATE : DEMO_STATE);
       saveDraft();
       syncEditorFromState();
       renderCelebration();
       BirthdayCake.renderCandles(5);
-      showToast('Template dikembalikan ke pengaturan awal');
+      showToast('Pengaturan dikembalikan ke awal');
     });
   }
 
@@ -512,31 +501,6 @@
         BirthdayAudio.playSparkle();
       }
     });
-
-    // Guestbook submit
-    document.getElementById('guestbook-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const authorEl = document.getElementById('gb-author');
-      const textEl = document.getElementById('gb-text');
-      const author = authorEl.value.trim();
-      const text = textEl.value.trim();
-      if (!author || !text) return;
-
-      state.wishes.unshift({
-        author,
-        text,
-        time: 'Baru saja'
-      });
-
-      localStorage.setItem('rayakan_wishes_' + state.id, JSON.stringify(state.wishes));
-      saveDraft();
-      renderGuestbook();
-      authorEl.value = '';
-      textEl.value = '';
-      PartyFX.launchConfetti(45);
-      BirthdayAudio.playSparkle();
-      showToast('💌 Ucapanmu berhasil ditambahkan!');
-    });
   }
 
   // ---------- Paywall & Admin Generator ----------
@@ -564,17 +528,16 @@
     document.getElementById('paywall-price').textContent = Paywall.CONFIG.priceText;
     document.getElementById('paywall-order-id').textContent = orderId;
     document.getElementById('paywall-bank-info').textContent = Paywall.CONFIG.bankInfo;
-    document.getElementById('btn-wa-pay').href = Paywall.getWhatsAppUrl(state.recipientName);
 
     if (forceLock) {
       document.getElementById('paywall-title').textContent = 'Website Perayaan Ini Belum Diaktifkan';
       document.getElementById('paywall-subtitle').textContent =
-        'Pembuat halaman ini belum menyelesaikan pembayaran. Silakan selesaikan pembayaran & masukkan Kode Aktivasi untuk membuka perayaan.';
+        'Pembuat halaman ini belum menyelesaikan pembayaran. Silakan transfer ke DANA, isi nama & upload bukti pembayaran.';
       closeBtn.style.display = 'none';
     } else {
       document.getElementById('paywall-title').textContent = 'Aktifkan Untuk Mulai Custom & Share';
       document.getElementById('paywall-subtitle').textContent =
-        'Sekali bayar untuk membuka penuh Studio Editor, upload foto kenangan, custom kado, dan bagikan link unik ke penerima.';
+        'Transfer ke DANA di bawah, isi nama & upload bukti pembayaran untuk konfirmasi ke WhatsApp Admin.';
       closeBtn.style.display = 'inline-block';
     }
 
@@ -583,10 +546,46 @@
 
   function bindPaywallEvents() {
     const overlay = document.getElementById('paywall-overlay');
+    const proofInput = document.getElementById('pay-proof-file');
+    const proofPreview = document.getElementById('pay-proof-preview');
+    const payerNameInput = document.getElementById('pay-payer-name');
 
     document.getElementById('btn-open-paywall').addEventListener('click', () => openPaywallModal(false));
     document.getElementById('btn-unlock-from-banner').addEventListener('click', () => openPaywallModal(false));
     document.getElementById('btn-close-paywall').addEventListener('click', () => overlay.classList.remove('open'));
+
+    proofInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        hasPaymentProof = false;
+        proofPreview.style.display = 'none';
+        return;
+      }
+      hasPaymentProof = true;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        proofPreview.src = ev.target.result;
+        proofPreview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btn-wa-pay').addEventListener('click', () => {
+      const payerName = payerNameInput.value.trim();
+      if (!payerName) {
+        showToast('⚠️ Isi Nama Pengirim / Pembayar terlebih dahulu!');
+        payerNameInput.focus();
+        return;
+      }
+      if (!hasPaymentProof) {
+        showToast('⚠️ Upload bukti pembayaran (screenshot DANA) terlebih dahulu!');
+        proofInput.focus();
+        return;
+      }
+      const waUrl = Paywall.getWhatsAppUrl(state.recipientName, payerName);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('💬 WhatsApp terbuka! Jangan lupa kirimkan gambar bukti transfernya di chat.');
+    });
 
     document.getElementById('activation-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -594,13 +593,23 @@
       const targetOrder = isSharedLinkLocked && state.orderId ? state.orderId : Paywall.getOrCreateOrderId();
 
       if (Paywall.verifyCode(input.value, targetOrder)) {
+        const wasLockedLink = isSharedLinkLocked;
         isSharedLinkLocked = false;
         overlay.classList.remove('open');
         input.value = '';
+
+        // Kosongkan isi demo agar pelanggan mulai dengan form & foto kosong
+        if (!wasLockedLink) {
+          state = structuredClone(EMPTY_STATE);
+          saveDraft();
+          syncEditorFromState();
+          renderCelebration();
+        }
+
         updatePaywallUI();
         PartyFX.launchConfetti(110);
         BirthdayAudio.playSparkle();
-        showToast('🎉 Website berhasil diaktifkan! Selamat merayakan!');
+        showToast('🎉 Website berhasil diaktifkan! Silakan isi ucapan & foto Anda.');
       } else {
         showToast('❌ Kode aktivasi salah. Cek kembali atau hubungi Admin.');
       }
